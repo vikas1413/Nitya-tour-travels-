@@ -7,93 +7,203 @@
 <title>NITYA TOUR & TRAVELS | Bhopal</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#101522;color:white}
-header{background:#171e2c;padding:20px;text-align:center;border-bottom:2px solid #d5ad55}
-.logo{font-size:28px;font-weight:bold;color:#e7bd62}
-nav{padding:15px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
-.hero{padding:85px 20px;text-align:center;background:linear-gradient(120deg,#101522,#343044)}
-.hero h1{font-size:38px;color:#e8bd65;margin-bottom:15px}
-.hero p{font-size:18px;line-height:1.7}
-.btn{display:inline-block;background:#d9ad52;color:#111;padding:14px 24px;margin:20px 5px;border-radius:7px;text-decoration:none;font-weight:bold}
-section{padding:45px 20px;text-align:center}
-h2{color:#e8bd65;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:950px;margin:auto}
-.card{background:#202a3b;padding:28px 15px;border-radius:12px;border:1px solid #4b5261}
-.card h3{color:#e8bd65;margin-bottom:12px}
-.card p{line-height:1.6}
-.booking{max-width:500px;margin:auto}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #777;border-radius:7px;background:#202a3b;color:white}
-button{border:0;cursor:pointer}
-footer{background:#080d16;text-align:center;padding:30px;line-height:2}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080d18;color:white;
+line-height:1.6
+}
+header{
+background:#080808;padding:18px 5%;
+border-bottom:3px solid #e8b943;
+text-align:center
+}
+.logo{font-size:27px;font-weight:bold;color:#f3c451}
+header p{color:white}
+nav{
+background:#111827;padding:14px;
+display:flex;justify-content:center;gap:25px;
+flex-wrap:wrap;position:sticky;top:0;z-index:10
+}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#f3c451}
+.hero{
+text-align:center;padding:85px 18px;
+background:linear-gradient(135deg,#111827,#25213a,#080d18)
+}
+.hero h1{font-size:40px;color:#f3c451;margin-bottom:15px}
+.hero p{font-size:19px;margin-bottom:22px}
+.btn{
+display:inline-block;background:#e9b943;color:#111;
+padding:13px 25px;border-radius:9px;
+text-decoration:none;font-weight:bold;margin:8px;
+border:0;cursor:pointer;font-size:16px
+}
+.btn:hover{background:#ffd76b}
+section{padding:55px 18px;text-align:center}
+.heading{color:#f3c451;font-size:30px;margin-bottom:30px}
+.services{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;max-width:1050px;margin:auto
+}
+.card{
+background:#202b3e;border:1px solid #596579;
+padding:30px 18px;border-radius:16px
+}
+.card h3{color:#f3c451;font-size:22px;margin-bottom:12px}
+.card p{font-size:17px}
+.selfdrive{
+background:linear-gradient(120deg,#161b29,#30243a);
+border-top:2px solid #e9b943;
+border-bottom:2px solid #e9b943
+}
+.selfdrive h2{font-size:32px;color:#f3c451}
+.selfdrive p{font-size:19px;margin:12px}
+.booking{
+max-width:600px;margin:auto;
+background:#202b3e;padding:25px;
+border:1px solid #e9b943;border-radius:16px
+}
+.booking input,.booking select{
+width:100%;padding:15px;margin:9px 0;
+border:1px solid #718096;border-radius:9px;
+background:#111827;color:white;font-size:16px
+}
+.booking button{width:100%;margin-top:15px}
+.contact{background:#101827}
+.contact p{font-size:19px;margin:10px}
+footer{
+background:#070b13;text-align:center;
+padding:35px 15px;border-top:2px solid #e9b943
+}
+footer h2{color:#f3c451;margin-bottom:10px}
+@media(max-width:600px){
+.hero h1{font-size:30px}
+.hero{padding:60px 15px}
+.heading{font-size:26px}
+nav{gap:14px;font-size:14px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">NITYA TOUR & TRAVELS</div>
 <p>Bhopal, Madhya Pradesh</p>
 </header>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#services">Services</a>
 <a href="#booking">Booking</a>
 <a href="#contact">Contact</a>
 </nav>
+
 <div class="hero" id="home">
 <h1>आपका सफर, हमारी जिम्मेदारी!</h1>
 <p>Welcome to NITYA TOUR & TRAVELS</p>
 <p>Local | Outstation | Family Trip | Corporate Travel</p>
-<a class="btn" href="#booking">BOOK YOUR RIDE</a>
+<a href="#booking" class="btn">BOOK YOUR RIDE</a>
 <a class="btn" href="https://wa.me/918827292368">WhatsApp करें</a>
 </div>
+
 <section id="services">
-<h2>Our Services</h2>
-<div class="cards">
-<div class="card"><h3>🚗 Car Rental</h3><p>आपकी यात्रा के लिए कार रेंटल सुविधा।</p></div>
-<div class="card"><h3>✈️ Tour & Travels</h3><p>Local और Outstation यात्रा की सुविधा।</p></div>
-<div class="card"><h3>🚙 Self Drive</h3><p>Self Drive कार बुकिंग के लिए संपर्क करें।</p></div>
-<div class="card"><h3>🚚 Transport</h3><p>Goods Transport और Vehicle Hiring Services.</p></div>
+<h2 class="heading">Our Services</h2>
+<div class="services">
+<div class="card">
+<h3>🚗 Car Rental</h3>
+<p>आपकी यात्रा के लिए कार रेंटल सुविधा।</p>
+</div>
+<div class="card">
+<h3>✈️ Tour & Travels</h3>
+<p>Local और Outstation यात्रा की सुविधा।</p>
+</div>
+<div class="card">
+<h3>🚙 Self Drive</h3>
+<p>Self Drive कार बुकिंग के लिए संपर्क करें।</p>
+</div>
+<div class="card">
+<h3>🚚 Transport</h3>
+<p>Goods Transport और Vehicle Hiring Services.</p>
+</div>
 </div>
 </section>
+
+<section class="selfdrive">
+<h2>SELF DRIVE RENTAL</h2>
+<p>अब खुद चलाइए, हम भरोसा देते हैं!</p>
+<p>Family | Wedding | Outstation | Local</p>
+<a href="#booking" class="btn">Book Self Drive Car</a>
+</section>
+
 <section id="booking">
-<h2>Book Your Vehicle</h2>
+<h2 class="heading">Book Your Vehicle</h2>
 <div class="booking">
-<input id="name" placeholder="आपका नाम">
-<input id="mobile" placeholder="मोबाइल नंबर">
+<form id="bookingForm">
+<input id="name" placeholder="आपका नाम" required>
+<input id="mobile" type="tel" maxlength="10"
+placeholder="मोबाइल नंबर" required>
 <select id="service">
 <option>Car Rental</option>
-<option>Tour & Travels</option>
 <option>Self Drive</option>
+<option>Tour & Travels</option>
 <option>Transport</option>
 </select>
-<input id="from" placeholder="कहाँ से जाना है?">
-<input id="to" placeholder="कहाँ तक जाना है?">
-<input id="date" type="date">
-<button class="btn" onclick="book()">WhatsApp पर बुकिंग भेजें</button>
+<input id="from" placeholder="कहाँ से जाना है?" required>
+<input id="to" placeholder="कहाँ तक जाना है?" required>
+<input id="date" type="date" required>
+<button class="btn" type="submit">
+WhatsApp पर बुकिंग भेजें
+</button>
+</form>
 </div>
 </section>
-<section id="contact">
-<h2>Contact Us</h2>
+
+<section id="contact" class="contact">
+<h2 class="heading">Contact Us</h2>
 <p>📍 Rajwansh Colony, Near BMHRC, Karond, Bhopal</p>
 <p>📞 8827292368</p>
 <a class="btn" href="tel:8827292368">Call Now</a>
 <a class="btn" href="https://wa.me/918827292368">WhatsApp</a>
 </section>
+
 <footer>
-<strong>NITYA TOUR & TRAVELS</strong>
+<h2>NITYA TOUR & TRAVELS</h2>
 <p>All Type of Travel & Transport Services</p>
 <p>© 2026 NITYA TOUR & TRAVELS</p>
 </footer>
+
 <script>
-function book(){
-let msg="New Booking%0AName: "+document.getElementById('name').value+
-"%0AMobile: "+document.getElementById('mobile').value+
-"%0AService: "+document.getElementById('service').value+
-"%0AFrom: "+document.getElementById('from').value+
-"%0ATo: "+document.getElementById('to').value+
-"%0ADate: "+document.getElementById('date').value;
-window.open("https://wa.me/918827292368?text="+msg,"_blank");
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const mobile=document.getElementById("mobile").value.trim();
+const service=document.getElementById("service").value;
+const from=document.getElementById("from").value.trim();
+const to=document.getElementById("to").value.trim();
+const date=document.getElementById("date").value;
+
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+return;
 }
+
+const message=
+"NEW BOOKING - NITYA TOUR & TRAVELS\n"+
+"Name: "+name+"\n"+
+"Mobile: "+mobile+"\n"+
+"Service: "+service+"\n"+
+"From: "+from+"\n"+
+"To: "+to+"\n"+
+"Date: "+date;
+
+window.open(
+"https://wa.me/918827292368?text="+encodeURIComponent(message),
+"_blank"
+);
+});
 </script>
+
 </body>
 </html>
