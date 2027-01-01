@@ -1,209 +1,38 @@
+import base64, mimetypes, os, re
 
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NITYA TOUR & TRAVELS | Bhopal</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#080d18;color:white;
-line-height:1.6
-}
-header{
-background:#080808;padding:18px 5%;
-border-bottom:3px solid #e8b943;
-text-align:center
-}
-.logo{font-size:27px;font-weight:bold;color:#f3c451}
-header p{color:white}
-nav{
-background:#111827;padding:14px;
-display:flex;justify-content:center;gap:25px;
-flex-wrap:wrap;position:sticky;top:0;z-index:10
-}
-nav a{color:white;text-decoration:none;font-weight:bold}
-nav a:hover{color:#f3c451}
-.hero{
-text-align:center;padding:85px 18px;
-background:linear-gradient(135deg,#111827,#25213a,#080d18)
-}
-.hero h1{font-size:40px;color:#f3c451;margin-bottom:15px}
-.hero p{font-size:19px;margin-bottom:22px}
-.btn{
-display:inline-block;background:#e9b943;color:#111;
-padding:13px 25px;border-radius:9px;
-text-decoration:none;font-weight:bold;margin:8px;
-border:0;cursor:pointer;font-size:16px
-}
-.btn:hover{background:#ffd76b}
-section{padding:55px 18px;text-align:center}
-.heading{color:#f3c451;font-size:30px;margin-bottom:30px}
-.services{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;max-width:1050px;margin:auto
-}
-.card{
-background:#202b3e;border:1px solid #596579;
-padding:30px 18px;border-radius:16px
-}
-.card h3{color:#f3c451;font-size:22px;margin-bottom:12px}
-.card p{font-size:17px}
-.selfdrive{
-background:linear-gradient(120deg,#161b29,#30243a);
-border-top:2px solid #e9b943;
-border-bottom:2px solid #e9b943
-}
-.selfdrive h2{font-size:32px;color:#f3c451}
-.selfdrive p{font-size:19px;margin:12px}
-.booking{
-max-width:600px;margin:auto;
-background:#202b3e;padding:25px;
-border:1px solid #e9b943;border-radius:16px
-}
-.booking input,.booking select{
-width:100%;padding:15px;margin:9px 0;
-border:1px solid #718096;border-radius:9px;
-background:#111827;color:white;font-size:16px
-}
-.booking button{width:100%;margin-top:15px}
-.contact{background:#101827}
-.contact p{font-size:19px;margin:10px}
-footer{
-background:#070b13;text-align:center;
-padding:35px 15px;border-top:2px solid #e9b943
-}
-footer h2{color:#f3c451;margin-bottom:10px}
-@media(max-width:600px){
-.hero h1{font-size:30px}
-.hero{padding:60px 15px}
-.heading{font-size:26px}
-nav{gap:14px;font-size:14px}
-}
-</style>
-</head>
-<body>
+src_html = "/mnt/data/NITYA_Premium_Working_Website.html"
+out_html = "/mnt/data/NITYA_Premium_Working_Website_UPDATED.html"
 
-<header>
-<div class="logo">NITYA TOUR & TRAVELS</div>
-<p>Bhopal, Madhya Pradesh</p>
-</header>
+with open(src_html, "r", encoding="utf-8") as f:
+    html = f.read()
 
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#booking">Booking</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h1>आपका सफर, हमारी जिम्मेदारी!</h1>
-<p>Welcome to NITYA TOUR & TRAVELS</p>
-<p>Local | Outstation | Family Trip | Corporate Travel</p>
-<a href="#booking" class="btn">BOOK YOUR RIDE</a>
-<a class="btn" href="https://wa.me/918827292368">WhatsApp करें</a>
-</div>
-
-<section id="services">
-<h2 class="heading">Our Services</h2>
-<div class="services">
-<div class="card">
-<h3>🚗 Car Rental</h3>
-<p>आपकी यात्रा के लिए कार रेंटल सुविधा।</p>
-</div>
-<div class="card">
-<h3>✈️ Tour & Travels</h3>
-<p>Local और Outstation यात्रा की सुविधा।</p>
-</div>
-<div class="card">
-<h3>🚙 Self Drive</h3>
-<p>Self Drive कार बुकिंग के लिए संपर्क करें।</p>
-</div>
-<div class="card">
-<h3>🚚 Transport</h3>
-<p>Goods Transport और Vehicle Hiring Services.</p>
-</div>
-</div>
-</section>
-
-<section class="selfdrive">
-<h2>SELF DRIVE RENTAL</h2>
-<p>अब खुद चलाइए, हम भरोसा देते हैं!</p>
-<p>Family | Wedding | Outstation | Local</p>
-<a href="#booking" class="btn">Book Self Drive Car</a>
-</section>
-
-<section id="booking">
-<h2 class="heading">Book Your Vehicle</h2>
-<div class="booking">
-<form id="bookingForm">
-<input id="name" placeholder="आपका नाम" required>
-<input id="mobile" type="tel" maxlength="10"
-placeholder="मोबाइल नंबर" required>
-<select id="service">
-<option>Car Rental</option>
-<option>Self Drive</option>
-<option>Tour & Travels</option>
-<option>Transport</option>
-</select>
-<input id="from" placeholder="कहाँ से जाना है?" required>
-<input id="to" placeholder="कहाँ तक जाना है?" required>
-<input id="date" type="date" required>
-<button class="btn" type="submit">
-WhatsApp पर बुकिंग भेजें
-</button>
-</form>
-</div>
-</section>
-
-<section id="contact" class="contact">
-<h2 class="heading">Contact Us</h2>
-<p>📍 Rajwansh Colony, Near BMHRC, Karond, Bhopal</p>
-<p>📞 8827292368</p>
-<a class="btn" href="tel:8827292368">Call Now</a>
-<a class="btn" href="https://wa.me/918827292368">WhatsApp</a>
-</section>
-
-<footer>
-<h2>NITYA TOUR & TRAVELS</h2>
-<p>All Type of Travel & Transport Services</p>
-<p>© 2026 NITYA TOUR & TRAVELS</p>
-</footer>
-
-<script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-const name=document.getElementById("name").value.trim();
-const mobile=document.getElementById("mobile").value.trim();
-const service=document.getElementById("service").value;
-const from=document.getElementById("from").value.trim();
-const to=document.getElementById("to").value.trim();
-const date=document.getElementById("date").value;
-
-if(!/^[6-9][0-9]{9}$/.test(mobile)){
-alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
-return;
+# Uploaded image order: Innova Crysta, Fortuner, Thar, Ertiga, Scorpio, Dzire.
+uploads = {
+    "Innova Crysta": "/mnt/data/1000206217.jpg",
+    "Toyota Fortuner": "/mnt/data/1000206216.jpg",
+    "Mahindra Thar": "/mnt/data/1000206215.webp",
+    "Ertiga": "/mnt/data/1000206214.webp",
+    "Scorpio": "/mnt/data/1000206213.webp",
+    "Maruti Dzire": "/mnt/data/1000206212.jpg",
 }
 
-const message=
-"NEW BOOKING - NITYA TOUR & TRAVELS\n"+
-"Name: "+name+"\n"+
-"Mobile: "+mobile+"\n"+
-"Service: "+service+"\n"+
-"From: "+from+"\n"+
-"To: "+to+"\n"+
-"Date: "+date;
+data_urls = {}
+for name, path in uploads.items():
+    with open(path, "rb") as f:
+        raw = f.read()
+    mime = mimetypes.guess_type(path)[0] or "image/jpeg"
+    data_urls[name] = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
 
-window.open(
-"https://wa.me/918827292368?text="+encodeURIComponent(message),
-"_blank"
-);
-});
-</script>
+# Replace the six vehicle image URLs in the car data only, leaving all other site content and behavior intact.
+for name, data_url in data_urls.items():
+    pattern = r"(\{name:'" + re.escape(name) + r"'[^}]*?img:')[^']*(')"
+    html, count = re.subn(pattern, lambda m: m.group(1) + data_url + m.group(2), html, count=1)
+    if count != 1:
+        raise RuntimeError(f"Could not safely replace image for {name}; matches={count}")
 
-</body>
-</html>
+with open(out_html, "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Updated website created:", out_html)
+print("Embedded vehicle photos:", ", ".join(uploads.keys()))
+print("File size (MB):", round(os.path.getsize(out_html)/1024/1024, 2))
